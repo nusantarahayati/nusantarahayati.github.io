@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nusantara Hayati | Majalah IPAS Flora & Fauna Indonesia</title>
+  <meta name="description" content="Majalah IPAS keberagaman flora dan fauna Indonesia: seri Sumatra, Jawa, Bali, Kalimantan, Sulawesi, dan Papua.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header id="header"></header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Nusantara Hayati</h1>
+      <div class="garis"></div>
+      <p>Majalah IPAS tentang keberagaman flora dan fauna Indonesia. Jelajahi 6 seri: Sumatra, Jawa, Bali, Kalimantan, Sulawesi, dan Papua.</p>
+      <a href="#seri" class="btn"><i data-lucide="book-open"></i> Mulai Membaca</a>
+    </div>
+  </section>
+
+  <!-- DAFTAR SERI (diisi otomatis dari data.js) -->
+  <section id="seri">
+    <div class="container">
+      <h2 class="judul">6 Seri Majalah</h2>
+      <div class="garis"></div>
+      <div id="daftar-seri" class="grid-seri"></div>
+    </div>
+  </section>
+
+  <!-- ZONA PERSEBARAN -->
+  <section class="latar">
+    <div class="container">
+      <h2 class="judul">Mengapa Flora dan Fauna Indonesia Beragam?</h2>
+      <div class="garis"></div>
+      <p class="pengantar">
+        Indonesia adalah negara kepulauan tropis yang terletak di antara dua benua (Asia dan Australia) dan dua samudra (Hindia dan Pasifik) 
+        Iklimnya yang hangat dengan curah hujan yang tinggi, sehingga mendukung pertumbuhan hutan yang kaya akan flora dan fauna.
+        Karena terpisah oleh laut, makluk hidup di tiap pulau berkembang dengan caranya sendiri. Garis wallace
+        dan Garis Weber membagi persebaran satwa Indonesia menjadi 3 Zona besar.
+      </p>
+      <div class="grid grid-3">
+        <div class="kartu-info k-coklat">
+          <h3><i data-lucide="mountain"></i> Zona Asiatis</h3>
+          <p>Meliputi Sumatra, Jawa, Bali, dan Kalimantan (Paparan Sunda). Cirinya banyak mamalia besar dan primata, seperti harimau, badak, gajah, dan orangutan.</p>
+        </div>
+        <div class="kartu-info k-hijau">
+          <h3><i data-lucide="waves"></i> Zona Peralihan</h3>
+          <p>Wallace: Sulawesi, Nusa Tenggara (tanpa Bali), dan Maluku. Perpaduan ciri Asia dan Australia dengan banyak satwa endemik, seperti anoa, babirusa, dan maleo.</p>
+        </div>
+        <div class="kartu-info k-ungu">
+          <h3><i data-lucide="bird"></i> Zona Australis</h3>
+          <p>Meliputi Papua dan sekitarnya (Paparan Sahul). Cirinya hewan berkantung dan mamalia bertelur, serta burung cenderawasih dan kasuari.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUJUAN MAJALAH -->
+  <section>
+    <div class="container">
+      <div class="tujuan">
+        <h2 class="judul" style="text-align:left;font-size:1.6rem">Tujuan Majalah</h2>
+        <ol>
+          <li>Mengenalkan keanekaragaman flora dan fauna Indonesia kepada pelajar dan masyarakat luas</li>
+          <li>Menjelaskan konsep IPAS seperti adaptasi, endemik, ekosistem, dan rantai makanan melalui contoh flora dan fauna di tiap pulau</li>
+          <li>Menumbuhkan rasa bangga dan peduli terhadap kekayaan hayati Nusantara</li>
+          <li>Mendorong aksi nyata untuk melestarikan tumbuhan dan satwa yang terancam punah</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
