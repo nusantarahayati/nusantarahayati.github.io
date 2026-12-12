@@ -58,11 +58,11 @@ function pasangFooter() {
     <div class="container footer-grid">
       <div>
         <h3>🌿 Nusantara Hayati</h3>
-        <p>Majalah IPAS keberagaman flora dan fauna Indonesia untuk generasi pencinta alam.</p>
+        <p>Majalah IPAS keberagaman flora dan fauna Indonesia untuk generasi muda.</p>
       </div>
       <div>
         <h4>Kontak</h4>
-        <p><i data-lucide="mail"></i> email@contoh.com</p>
+        <p><i data-lucide="mail"></i> nusantarahayati@gmail.com</p>
         <p><i data-lucide="map-pin"></i> Yogyakarta, Indonesia</p>
       </div>
       <div>
