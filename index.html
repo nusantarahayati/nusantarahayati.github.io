@@ -6,7 +6,7 @@
   <title>Nusantara Hayati | Majalah IPAS Flora & Fauna Indonesia</title>
   <meta name="description" content="Majalah IPAS keberagaman flora dan fauna Indonesia: seri Sumatra, Jawa, Bali, Kalimantan, Sulawesi, dan Papua.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,6 +16,12 @@
   <!-- HERO -->
   <section class="hero">
     <div class="container">
+      <!-- LOGO: simpan filenya di folder img/logo. Logo yang filenya belum ada otomatis disembunyikan -->
+      <div class="logo-baris" aria-label="Logo instansi">
+        <img src="img/logo/ust.png" alt="Logo Universitas Sarjanawiyata Tamansiswa (UST)" onerror="this.remove()">
+        <img src="img/logo/kemendiktisaintek.png" alt="Logo Kemendiktisaintek" onerror="this.remove()">
+        <img src="img/logo/diktisaintek-berdampak.png" alt="Logo Diktisaintek Berdampak" onerror="this.remove()">
+      </div>
       <h1>Nusantara Hayati</h1>
       <div class="garis"></div>
       <p>Majalah IPAS tentang keberagaman flora dan fauna Indonesia. Jelajahi 6 seri: Sumatra, Jawa, Bali, Kalimantan, Sulawesi, dan Papua.</p>
@@ -38,7 +44,7 @@
       <h2 class="judul">Mengapa Flora dan Fauna Indonesia Beragam?</h2>
       <div class="garis"></div>
       <p class="pengantar">
-        Indonesia adalah negara kepulauan tropis yang terletak di antara dua benua (Asia dan Australia) dan dua samudra (Hindia dan Pasifik). 
+        Indonesia adalah negara kepulauan tropis yang terletak di antara dua benua (Asia dan Australia) dan dua samudra (Hindia dan Pasifik).
         Iklimnya yang hangat dengan curah hujan yang tinggi, sehingga mendukung pertumbuhan hutan yang kaya akan flora dan fauna.
         Karena terpisah oleh laut, makhluk hidup di tiap pulau berkembang dengan caranya sendiri. Garis Wallace
         dan Garis Weber membagi persebaran satwa Indonesia menjadi 3 zona besar.
@@ -56,6 +62,14 @@
           <h3><i data-lucide="bird"></i> Zona Australis</h3>
           <p>Meliputi Papua dan sekitarnya (Paparan Sahul). Cirinya hewan berkantung dan mamalia bertelur, serta burung cenderawasih dan kasuari.</p>
         </div>
+      </div>
+
+      <!-- PETA INDONESIA (diisi otomatis oleh js/peta.js) -->
+      <div class="peta-wrap">
+        <h3 class="peta-judul">Peta Letak dan Persebaran Flora dan Fauna</h3>
+        <p class="peta-pengantar">Klik pulau atau nomornya pada peta untuk melihat letaknya, zona persebarannya, serta gambar flora dan fauna khasnya.</p>
+        <div id="peta-indonesia"></div>
+        <noscript><p>Aktifkan JavaScript untuk melihat peta interaktif.</p></noscript>
       </div>
     </div>
   </section>
@@ -77,8 +91,11 @@
 
   <footer id="footer"></footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Ikon: versi dipatok (tidak lagi @latest). Kalau internet/CDN bermasalah, otomatis memakai salinan di folder lib -->
+  <script src="https://unpkg.com/lucide@1.92.0/dist/umd/lucide.min.js"></script>
+  <script>window.lucide || document.write('<script src="lib/lucide.min.js"><\/script>')</script>
   <script src="js/data.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/peta.js"></script>
 </body>
 </html>
