@@ -1,3 +1,6 @@
+/* Kalau seri.html dibuka tanpa memilih pulau (misalnya lewat Go Live), langsung pindah ke beranda */
+if (document.getElementById("seri-root") && !new URLSearchParams(location.search).get("pulau")) location.replace("index.html");
+
 /* ===== Menu navigasi ===== */
 const MENU = [
   { id: 'sumatra',    nama: 'Sumatra',    ikon: 'flower-2'  },
@@ -118,6 +121,23 @@ function kisiSpesies(daftar) {
   return `<div class="${kelas}">${daftar.map(kartuSpesies).join('')}</div>`;
 }
 
+/* ===== Sumber foto & kredit ilustrasi (isi teksnya di data.js: KREDIT dan field "sumber" tiap jenis) ===== */
+function blokKredit(p) {
+  const k = (typeof KREDIT !== 'undefined') ? KREDIT : {};
+  const umum = [
+    k.foto      ? `<p><b>Foto flora dan fauna:</b> ${k.foto}</p>` : '',
+    k.ilustrasi ? `<p><b>Ilustrasi:</b> ${k.ilustrasi}</p>` : ''
+  ].join('');
+  const perJenis = [...p.flora, ...p.fauna].filter(s => s.sumber).map(s => `<li><b>${s.nama}:</b> ${s.sumber}</li>`).join('');
+  if (!umum && !perJenis) return '';
+  return `
+          <div class="kredit-majalah">
+            <h4>Sumber Foto &amp; Kredit Ilustrasi</h4>
+            ${umum}
+            ${perJenis ? `<ul>${perJenis}</ul>` : ''}
+          </div>`;
+}
+
 /* ===== Halaman seri ===== */
 function tampilkanSeri() {
   const root = document.getElementById('seri-root');
@@ -146,7 +166,7 @@ function tampilkanSeri() {
   root.innerHTML = `
     <!-- HERO -->
     <section class="hero hero-seri"
-      style="background:linear-gradient(rgba(30,10,0,.5),rgba(30,10,0,.78)),url('${p.gambar}') center/cover,${p.gradien}">
+      style="background:linear-gradient(rgba(30,10,0,.68),rgba(30,10,0,.86)),url('${p.gambar}') center/cover,${p.gradien}">
       <div class="container">
         <span class="hero-label">${p.seri}</span>
         <h1>${p.nama}</h1>
@@ -229,6 +249,7 @@ function tampilkanSeri() {
           <a class="btn" href="${p.pdf}" target="_blank" rel="noopener">
             <i data-lucide="download"></i> Buka / Unduh PDF
           </a>
+          <p class="catatan-luring">PDF yang sudah diunduh bisa dibaca tanpa internet.</p>${blokKredit(p)}
         </aside>
 
         <div class="navseri">
@@ -251,6 +272,9 @@ function tampilkanSeri() {
 const PDFJS_URL    = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const PAGEFLIP_URL = 'https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js';
+const PDFJS_LOKAL        = 'lib/pdf.min.js';            /* salinan di folder lib: dipakai kalau CDN tidak bisa dibuka */
+const PDFJS_WORKER_LOKAL = 'lib/pdf.worker.min.js';
+const PAGEFLIP_LOKAL     = 'lib/page-flip.browser.js';
 const LEBAR_RENDER = 1100;   /* ketajaman halaman (piksel). Makin besar makin tajam, tapi makin berat */
 const BATASI_TINGGI = false;  /* false = buku memenuhi lebar kotak (halaman besar, perlu scroll ke bawah).
                                 true  = lebar dibatasi agar satu halaman penuh muat di tinggi layar (ada ruang coklat di kiri-kanan) */
@@ -263,6 +287,12 @@ function muatSkrip(url) {
     s.onerror = () => gagal(new Error('Gagal memuat ' + url));
     document.head.appendChild(s);
   });
+}
+
+/* Coba dari CDN dulu; kalau gagal, pakai salinan lokal. Hasilnya: 'cdn' atau 'lokal' */
+async function muatDenganCadangan(urlCdn, urlLokal) {
+  try { await muatSkrip(urlCdn); return 'cdn'; }
+  catch (e) { await muatSkrip(urlLokal); return 'lokal'; }
 }
 
 async function pasangFlipbook(urlPdf, namaPulau) {
@@ -282,8 +312,9 @@ async function pasangFlipbook(urlPdf, namaPulau) {
   };
 
   /* 1. Muat library. Kalau tidak bisa (misalnya tanpa internet), pakai tampilan PDF biasa sebagai cadangan */
+  let sumberPdfjs = 'cdn';
   try {
-    await Promise.all([muatSkrip(PDFJS_URL), muatSkrip(PAGEFLIP_URL)]);
+    [sumberPdfjs] = await Promise.all([muatDenganCadangan(PDFJS_URL, PDFJS_LOKAL), muatDenganCadangan(PAGEFLIP_URL, PAGEFLIP_LOKAL)]);
   } catch (e) {
     kotak.className = 'flipbook mode-iframe';
     kotak.innerHTML = `<div class="pdf-box"><iframe src="${urlPdf}" title="Majalah Seri ${namaPulau}"></iframe></div>`;
@@ -292,10 +323,11 @@ async function pasangFlipbook(urlPdf, namaPulau) {
 
   try {
     /* 2. Buka file PDF */
-    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+    pdfjsLib.GlobalWorkerOptions.workerSrc = sumberPdfjs === 'lokal' ? PDFJS_WORKER_LOKAL : PDFJS_WORKER;
     let pdf;
     try {
-      pdf = await pdfjsLib.getDocument(urlPdf).promise;
+      /* disableRange/disableStream: PDF diunduh utuh dalam satu permintaan, jadi bisa disimpan sw.js untuk dibaca tanpa internet */
+      pdf = await pdfjsLib.getDocument({ url: urlPdf, disableRange: true, disableStream: true }).promise;
     } catch (e) {
       gagal(`File majalah belum tersedia. Pastikan file <b>${urlPdf}</b> ada dan tidak kosong.`);
       return;
@@ -425,6 +457,29 @@ pasangFooter();
 tampilkanDaftarSeri();
 if (halamanSeri) tampilkanSeri();
 if (window.lucide) lucide.createIcons();
+
+/* Cadangan luring: sw.js menyimpan halaman yang pernah dibuka, supaya tetap bisa dibuka saat internet terputus.
+   Hanya aktif di https (hosting) atau localhost (Live Server). */
+const BISA_LURING = 'serviceWorker' in navigator && 'caches' in window &&
+  (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+if (BISA_LURING) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  /* Di halaman seri: simpan SEMUA foto dan PDF seri ini di latar belakang (setelah halaman selesai dimuat),
+     supaya seri yang sudah dibuka sekali bisa dibaca lengkap tanpa internet, bukan hanya foto yang sempat terlihat di layar.
+     Dilewati kalau pengunjung menghemat data. Nama simpanan harus sama dengan VERSI di sw.js. */
+  if (halamanSeri && !(navigator.connection && navigator.connection.saveData)) {
+    window.addEventListener('load', () => setTimeout(() => {
+      const daftar = new Set();
+      document.querySelectorAll('img[src]').forEach(i => daftar.add(i.getAttribute('src')));
+      const dataPulau = typeof SERI !== 'undefined' ? SERI[new URLSearchParams(location.search).get('pulau')] : null;
+      if (dataPulau && dataPulau.pdf) daftar.add(dataPulau.pdf);
+      caches.open('nusantara-hayati-v1').then(c => Promise.allSettled([...daftar]
+        .filter(u => u && !/^(https?:)?\/\//.test(u) && !/^data:/.test(u))
+        .map(u => c.match(u).then(sudah => sudah || c.add(u))))).catch(() => {});
+    }, 2500));
+  }
+}
 /* =====================================================================
    TOMBOL SPEAKER: memutar file audio MP3 (suara rekamanmu sendiri)
    Tombol muncul di sebelah judul HANYA kalau file audio bagian itu ada.
@@ -478,9 +533,15 @@ if (window.lucide) lucide.createIcons();
   /* ---- Pemutar ---- */
   let sedangBermain = null;   /* audio yang sedang diputar */
 
-  function tampilan(tombol, bermain) {
-    tombol.classList.toggle('bersuara', bermain);
-    tombol.setAttribute('aria-label', bermain ? 'Jeda audio' : 'Putar audio bagian ini');
+  /* Tulisan status di tombol, supaya jelas audio sedang diputar atau berhenti */
+  const TEKS = { siap: 'Dengarkan', main: 'Sedang diputar', jeda: 'Dijeda', selesai: 'Dengarkan lagi' };
+
+  function tampilan(tombol, status) {   /* status: siap | main | jeda | selesai */
+    tombol.classList.toggle('bersuara', status === 'main');
+    tombol.classList.toggle('dijeda', status === 'jeda');
+    tombol.querySelector('.suara-teks').textContent = TEKS[status];
+    tombol.setAttribute('aria-pressed', status === 'main' ? 'true' : 'false');
+    tombol.setAttribute('aria-label', (status === 'main' ? 'Jeda audio. ' : 'Putar audio. ') + 'Status: ' + TEKS[status]);
   }
 
   function buatTombol(audio, src) {
@@ -488,22 +549,28 @@ if (window.lucide) lucide.createIcons();
     tombol.type = 'button';
     tombol.className = 'suara-btn';
     tombol.setAttribute('data-audio', src);
-    tombol.title = TAMPILKAN_TANPA_AUDIO ? 'Audio: ' + src : 'Putar audio bagian ini';
-    tombol.innerHTML = IKON_PUTAR + IKON_JEDA;
-    tampilan(tombol, false);
+    tombol.title = TAMPILKAN_TANPA_AUDIO ? 'Audio: ' + src : 'Putar atau jeda audio bagian ini';
+    tombol.innerHTML = IKON_PUTAR + IKON_JEDA + '<span class="suara-teks"></span>';
+    tampilan(tombol, 'siap');
 
     tombol.addEventListener('click', () => {
       if (!audio.paused) { audio.pause(); return; }                         /* sedang bermain -> jeda */
       if (sedangBermain && sedangBermain !== audio) sedangBermain.pause();  /* audio lain dijeda */
-      const gagalPutar = () => tampilPesan('Audio belum tersedia. Simpan filenya di: ' + src);
+      const gagalPutar = () => tampilPesan(navigator.onLine === false
+        ? 'Tidak ada koneksi internet, audio belum bisa diputar.'
+        : 'Audio belum tersedia. Simpan filenya di: ' + src);
       if (audio.error) { gagalPutar(); return; }
       const p = audio.play();
       if (p && p.catch) p.catch(gagalPutar);
     });
 
-    audio.addEventListener('play',  () => { sedangBermain = audio; tampilan(tombol, true); });
-    audio.addEventListener('pause', () => { if (sedangBermain === audio) sedangBermain = null; tampilan(tombol, false); });
-    audio.addEventListener('ended', () => { audio.currentTime = 0; tampilan(tombol, false); });
+    audio.addEventListener('play',  () => { sedangBermain = audio; tampilan(tombol, 'main'); });
+    audio.addEventListener('pause', () => {
+      if (sedangBermain === audio) sedangBermain = null;
+      if (audio.ended) return;                                              /* selesai sendiri: diurus 'ended' */
+      tampilan(tombol, audio.currentTime > 0.05 ? 'jeda' : 'siap');
+    });
+    audio.addEventListener('ended', () => { audio.currentTime = 0; tampilan(tombol, 'selesai'); });
     return tombol;
   }
 

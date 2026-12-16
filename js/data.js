@@ -9,13 +9,14 @@ const SERI = {
     gradien: "linear-gradient(135deg,#be123c,#7f1d1d)",
     warna: "#e11d48",
     pdf: "majalah/sumatra.pdf",
+    ciriPeta: [["flora",0],["fauna",0],["fauna",2]],   /* 3 jenis yang ditampilkan di peta beranda: [jenis, nomor urut] */
     ringkasan: "Sumatra berada di zona Asiatis (Paparan Sunda) dan dilalui Pegunungan Bukit Barisan di sisi baratnya. Hutan hujan tropis yang lebat, gunung api, danau, dan rawa gambut menjadikannya salah satu pulau paling kaya hayati. Sumatra dikenal sebagai tempat tumbuh Rafflesia, bunga tunggal terbesar di dunia, dan bunga bangkai, serta menjadi habitat satwa besar seperti harimau, gajah, dan badak.",
     ekosistem: "Hutan hujan dataran rendah sampai pegunungan di sepanjang Bukit Barisan, hutan rawa gambut di pesisir timur, hutan bakau, serta danau vulkanik seperti Danau Toba. Pegunungan membentuk banyak habitat dan menyimpan air bagi sungai-sungai besar.",
     kawasan: ["Taman Nasional Gunung Leuser (Warisan Dunia UNESCO)","Taman Nasional Kerinci Seblat (Warisan Dunia UNESCO)","Taman Nasional Bukit Barisan Selatan (Warisan Dunia UNESCO)","Taman Nasional Way Kambas","Taman Nasional Tesso Nilo"],
     ancaman: "Hutan banyak ditebang untuk membuka kebun dan tambang, kebakaran hutan, perburuan hewan liar, serta hewan yang masuk ke desa dan berkonflik dengan warga.",
     upaya: "Patroli dan pengamanan kawasan, restorasi lahan gambut, pembuatan koridor satwa, serta penangkaran badak sumatra di Way Kambas.",
     flora: [
-      { foto:"img/flora/sumatra-rafflesia.jpg", nama:"Rafflesia Arnoldii (Padma Raksasa)", latin:"Rafflesia arnoldii", status:"Puspa Langka", warna:"biru",
+      { foto:"img/flora/sumatra-rafflesia.jpg", nama:"Rafflesia arnoldii (Padma Raksasa)", latin:"Rafflesia arnoldii", status:"Puspa Langka", warna:"biru",
         ket:"Bunga tunggal terbesar di dunia, diameternya bisa mencapai sekitar 1 meter. Tumbuhan parasit tanpa daun, batang, dan akar sejati yang menumpang pada liana Tetrastigma. Ditetapkan sebagai puspa langka nasional." },
       { foto:"img/flora/sumatra-bunga-bangkai.jpg", nama:"Bunga Bangkai", latin:"Amorphophallus titanum", status:"Dilindungi", warna:"biru",
         ket:"Bunga majemuk tertinggi di dunia yang bisa mencapai sekitar 3 meter. Mekar hanya beberapa hari dan mengeluarkan bau busuk untuk menarik serangga penyerbuk." },
@@ -49,6 +50,7 @@ const SERI = {
     gradien: "linear-gradient(135deg,#b45309,#78350f)",
     warna: "#d97706",
     pdf: "majalah/jawa.pdf",
+    ciriPeta: [["flora",0],["fauna",1],["fauna",3]],   /* 3 jenis yang ditampilkan di peta beranda: [jenis, nomor urut] */
     ringkasan: "Pulau Jawa berada di zona Asiatis (Paparan Sunda). Tanah vulkanik yang subur, curah hujan yang beragam, dan rentang ketinggian dari pantai hingga puncak gunung membentuk banyak ekosistem, mulai dari hutan hujan pegunungan, hutan jati musiman, sampai hutan bakau. Di dalamnya hidup beberapa satwa endemik yang tidak ditemukan di pulau lain.",
     ekosistem: "Hutan hujan tropis pegunungan, hutan jati yang menggugurkan daun saat kemarau, hutan bakau di pesisir, serta savana di kawasan Baluran. Gunung api yang abu vulkaniknya dapat menyuburkan tanah, sehingga tumbuhan dapat tumbuh dengan baik.",
     kawasan: ["Taman Nasional Ujung Kulon","Taman Nasional Gunung Gede Pangrango","Taman Nasional Bromo Tengger Semeru","Taman Nasional Baluran","Taman Nasional Meru Betiri"],
@@ -57,10 +59,10 @@ const SERI = {
     flora: [
       { foto:"img/flora/jawa-edelweis.jpg", nama:"Edelweis Jawa", latin:"Anaphalis javanica", status:"Dilindungi", warna:"biru",
         ket:"Tumbuh di tanah vulkanik pegunungan pada ketinggian di atas sekitar 2.000 mdpl. Bunganya awet dan tidak mudah layu sehingga dijuluki bunga abadi." },
-      { foto:"img/flora/jawa-sedap.jpg", nama:"Bunga Sedap Malam", latin:"Polianthes Tuberosa", status:"Dilindungi", warna:"biru",
-        ket:"Tanaman hias hijau abadi dari suku Asparagace (dahulu Agavace) yang terkenal karena aromanya yang sangat wangi dan mekar di malam hari." },
+      { foto:"img/flora/jawa-sedap.jpg", nama:"Bunga Sedap Malam", latin:"Polianthes tuberosa", status:"Dilindungi", warna:"biru",
+        ket:"Tanaman hias hijau abadi dari suku Asparagaceae (dahulu Agavaceae) yang terkenal karena aromanya yang sangat wangi dan mekar di malam hari." },
       { foto:"img/flora/jawa-jati.jpg", nama:"Jati", latin:"Tectona grandis", status:"Kayu bernilai tinggi", warna:"hijau",
-        ket:"Pohon yang menggugurkan daun saat musim kemarau. Kayu nya kuat dan awet sehingga luas dibudidayakan di hutan Jawa." },
+        ket:"Pohon yang menggugurkan daun saat musim kemarau. Kayunya kuat dan awet sehingga luas dibudidayakan di hutan Jawa." },
       { foto:"img/flora/jawa-melati.jpg", nama:"Melati Putih", latin:"Jasminum sambac", status:"Puspa Bangsa", warna:"kuning",
         ket:"Ditetapkan sebagai puspa bangsa Indonesia. Bunganya harum dan dipakai untuk rangkaian adat, teh melati, dan minyak wangi." }
     ],
@@ -89,6 +91,7 @@ const SERI = {
     gradien: "linear-gradient(135deg,#2563eb,#1e3a8a)",
     warna: "#2563eb",
     pdf: "majalah/bali.pdf",
+    ciriPeta: [["flora",0],["fauna",0],["fauna",3]],   /* 3 jenis yang ditampilkan di peta beranda: [jenis, nomor urut] */
     ringkasan: "Bali berada di zona Asiatis, tepat di sebelah timur Pulau Jawa. Garis Wallace melintasi Selat Lombok yang memisahkan Bali dari Lombok. Meski luasnya kecil, Bali memiliki gunung api, danau kawah, hutan monsun, savana, hutan bakau, dan terumbu karang. Masyarakatnya menjaga alam lewat budaya, misalnya konsep Tri Hita Karana (keharmonisan manusia, alam, dan Tuhan), sistem subak, dan hutan suci di sekitar pura.",
     ekosistem: "Hutan monsun dan savana di Bali Barat, hutan hujan pegunungan di sekitar Gunung Batur, Gunung Agung, dan Gunung Batukaru, danau kawah seperti Danau Bratan, hutan bakau di Teluk Benoa, serta terumbu karang di Pulau Menjangan, Amed, dan Nusa Penida.",
     kawasan: ["Taman Nasional Bali Barat","Taman Hutan Raya Ngurah Rai (hutan bakau)","Cagar Alam Batukaru","Kawasan Konservasi Perairan Nusa Penida","Kebun Raya Bali di Bedugul"],
@@ -98,7 +101,7 @@ const SERI = {
       { foto:"img/flora/bali-majegau.jpg", nama:"Majegau", latin:"Dysoxylum densiflorum", status:"Flora identitas Bali", warna:"kuning",
         ket:"Pohon yang ditetapkan sebagai flora identitas Provinsi Bali. Kayunya padat dan harum, dipakai untuk bangunan adat dan benda-benda sakral." },
       { foto:"img/flora/bali-beringin.jpg", nama:"Beringin", latin:"Ficus benjamina", status:"Pohon suci", warna:"hijau",
-        ket:"Pohon besar dengan akar gantung yang menopang batangnya. Sering tumbuh di halaman pura dan dihormati sebagai pohon suci. Buah arnya menjadi makanan burung dan kelelawar." },
+        ket:"Pohon besar dengan akar gantung yang menopang batangnya. Sering tumbuh di halaman pura dan dihormati sebagai pohon suci. Buah aranya menjadi makanan burung dan kelelawar." },
       { foto:"img/flora/bali-bambu.jpg", nama:"Bambu", latin:"Bambusa spp.", status:"Tumbuhan serbaguna", warna:"hijau",
         ket:"Rumput raksasa (suku Poaceae) yang tumbuh sangat cepat. Dimanfaatkan untuk bahan bangunan, penjor, alat musik, dan kerajinan, serta membantu menahan erosi." },
       { foto:"img/flora/bali-padi.jpg", nama:"Padi", latin:"Oryza sativa", status:"Warisan Dunia (Subak)", warna:"hijau",
@@ -125,6 +128,7 @@ const SERI = {
     gradien: "linear-gradient(135deg,#166534,#14532d)",
     warna: "#15803d",
     pdf: "majalah/kalimantan.pdf",
+    ciriPeta: [["flora",0],["fauna",0],["fauna",1]],   /* 3 jenis yang ditampilkan di peta beranda: [jenis, nomor urut] */
     ringkasan: "Kalimantan adalah bagian dari Pulau Borneo yang menyimpan salah satu hutan hujan tertua di dunia, di zona Asiatis (Paparan Sunda). Iklim hangat dan lembap sepanjang tahun membentuk hutan dengan lapisan tajuk bertingkat. Di sini hidup banyak jenis endemik, dari primata sampai tumbuhan pemakan serangga.",
     ekosistem: "Hutan hujan dataran rendah yang didominasi suku Dipterocarpaceae, hutan rawa gambut, hutan kerangas di tanah berpasir yang miskin hara, serta hutan bakau di pesisir. Hutan bertingkat menyediakan banyak relung bagi satwa.",
     kawasan: ["Taman Nasional Tanjung Puting","Taman Nasional Kutai","Taman Nasional Betung Kerihun dan Danau Sentarum","Taman Nasional Sebangau"],
@@ -144,7 +148,7 @@ const SERI = {
     ],
     fauna: [
       { foto:"img/fauna/kalimantan-orangutan.jpg", nama:"Orangutan Kalimantan", latin:"Pongo pygmaeus", status:"Kritis (CR)", warna:"merah",
-        ket:"Primata arboreal terbesar di dunia yang memiliki tubuh kekar dan besar tanpa ekor. seluruh tubuh satwa ini diselimuti oleh rambut panjang kasar bewarna merah bata hingga cokelat tua, kecuali pada bagian wajah, telinga, telapak tangan dan kakinya." },
+        ket:"Primata arboreal terbesar di dunia yang memiliki tubuh kekar dan besar tanpa ekor. Seluruh tubuh satwa ini diselimuti oleh rambut panjang kasar berwarna merah bata hingga cokelat tua, kecuali pada bagian wajah, telinga, telapak tangan dan kakinya." },
       { foto:"img/fauna/kalimantan-bekantan.jpg", nama:"Bekantan", latin:"Nasalis larvatus", status:"Terancam (EN)", warna:"oranye",
         ket:"Monyet berhidung panjang yang hanya ditemukan di Pulau Borneo. Pandai berenang, hidup di hutan bakau dan tepi sungai, dan memakan daun." },
       { foto:"img/fauna/kalimantan-enggang.jpg", nama:"Enggang Gading", latin:"Rhinoplax vigil", status:"Kritis (CR)", warna:"merah",
@@ -167,7 +171,8 @@ const SERI = {
     gradien: "linear-gradient(135deg,#0e7490,#164e63)",
     warna: "#0891b2",
     pdf: "majalah/sulawesi.pdf",
-    ringkasan: "Pulau ini tidak pernah menyatu dengan daratan Asia maupun Australia. Karena terpisah sejak dulu, hewan dan tumbuhannya berkembang sendiri sehingga banyak yang unik dan hanya ada di sini (endemik). Gabungan ciri khas hewan Asia dan Australia membuat Sulawesi menjadi tempat belajar alam yang sangat menarik bagi para ilmuwan",
+    ciriPeta: [["flora",0],["fauna",0],["fauna",3]],   /* 3 jenis yang ditampilkan di peta beranda: [jenis, nomor urut] */
+    ringkasan: "Pulau ini tidak pernah menyatu dengan daratan Asia maupun Australia. Karena terpisah sejak dulu, hewan dan tumbuhannya berkembang sendiri sehingga banyak yang unik dan hanya ada di sini (endemik). Gabungan ciri khas hewan Asia dan Australia membuat Sulawesi menjadi tempat belajar alam yang sangat menarik bagi para ilmuwan.",
     ekosistem: "Hutan hujan dataran rendah sampai pegunungan, hutan bakau, padang savana, dan terumbu karang yang kaya di perairan Bunaken dan Wakatobi. Pulau yang bergunung-gunung menciptakan banyak habitat yang terpisah.",
     kawasan: ["Taman Nasional Lore Lindu","Taman Nasional Bogani Nani Wartabone","Cagar Alam Tangkoko","Taman Nasional Bunaken","Taman Nasional Wakatobi"],
     ancaman: "Perburuan satwa, penebangan liar, pembukaan lahan, dan perdagangan satwa liar.",
@@ -178,7 +183,7 @@ const SERI = {
       { foto:"img/flora/sulawesi-damar.jpg", nama:"Damar", latin:"Agathis dammara", status:"Penghasil resin", warna:"hijau",
         ket:"Tumbuhan berbiji terbuka (gymnospermae). Penghasil resin utama untuk bahan baku industri cat, vernis, dan perekat." },
       { foto:"img/flora/sulawesi-rotan.jpg", nama:"Rotan", latin:"Calamus spp.", status:"Hasil hutan bukan kayu", warna:"hijau",
-        ket:" memiliki batang kuat dan lentur untuk bahan baku furnitur serta kerajinan anyaman. Indonesia merupakan salah satu penghasil rotan terbesar di dunia, dengan habitat alami yang tersebar luas di hutan hujan tropis Kalimantan, Sumatra, dan Sulawesi. Dimanfaatkan untuk furnitur dan kerajinan anyaman." },
+        ket:"Memiliki batang kuat dan lentur untuk bahan baku furnitur serta kerajinan anyaman. Indonesia merupakan salah satu penghasil rotan terbesar di dunia, dengan habitat alami yang tersebar luas di hutan hujan tropis Kalimantan, Sumatra, dan Sulawesi." },
       { foto:"img/flora/sulawesi-sagu.jpg", nama:"Sagu", latin:"Metroxylon sagu", status:"Pangan lokal", warna:"hijau",
         ket:"Palem penghasil pati di batangnya. Menjadi sumber karbohidrat bagi sebagian masyarakat, misalnya untuk makanan kapurung." }
     ],
@@ -205,6 +210,7 @@ const SERI = {
     gradien: "linear-gradient(135deg,#7e22ce,#581c87)",
     warna: "#9333ea",
     pdf: "majalah/papua.pdf",
+    ciriPeta: [["flora",2],["fauna",0],["fauna",2]],   /* 3 jenis yang ditampilkan di peta beranda: [jenis, nomor urut] */
     ringkasan: "Papua berada di zona Australis (Paparan Sahul), sehingga fauna dan florannya berbeda dari Indonesia bagian barat. Pulau ini memiliki hutan hujan yang sangat luas, pegunungan tinggi, rawa, hingga terumbu karang. Ciri khas faunanya antara lain hewan berkantung (marsupialia), mamalia bertelur (monotremata), dan burung cenderawasih.",
     ekosistem: "Hutan hujan tropis yang luas, rawa sagu, savana di wilayah selatan, pegunungan tinggi seperti Puncak Jaya dengan tutupan es yang kian menyusut, serta terumbu karang di perairan Raja Ampat.",
     kawasan: ["Taman Nasional Lorentz (Warisan Dunia UNESCO)","Taman Nasional Wasur","Taman Nasional Teluk Cenderawasih","Kawasan Konservasi Perairan Raja Ampat","Cagar Alam Pegunungan Cycloop"],
@@ -239,4 +245,15 @@ const SERI = {
         ket:"Merpati terbesar di dunia dengan jambul bulu menyerupai kipas di kepala. Lebih sering berjalan di lantai hutan untuk mencari buah jatuh dan biji, lalu tidur di dahan pohon." }
     ]
   }
+};
+
+/* ===== SUMBER FOTO & KREDIT ILUSTRASI =====
+   Tampil di bagian "Tentang Majalah Ini" pada setiap halaman seri.
+   1) Ganti tulisan di dalam tanda [ ... ] dengan sumber yang sebenarnya. Baris yang tidak dipakai boleh dihapus.
+   2) Sumber foto tiap jenis (opsional): tambahkan  sumber:"Nama fotografer / Wikimedia Commons / lisensi"
+      di dalam data jenis itu, misalnya setelah  status:"..." . Akan tampil sebagai daftar di bawahnya.
+   3) Mau tulisan kecil langsung di atas foto? Tambahkan  kredit:"Foto: ..."  di data jenis itu. */
+const KREDIT = {
+  foto: "[isi sumber foto, misalnya: Wikimedia Commons (lisensi Creative Commons), iNaturalist, atau dokumentasi pribadi]",
+  ilustrasi: "[isi nama pembuat atau sumber ilustrasi sampul, header, dan latar]"
 };
