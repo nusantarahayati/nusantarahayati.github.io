@@ -45,7 +45,7 @@ const SERI = {
   jawa: {
     nama: "Jawa",
     seri: "Seri 2",
-    tagline: "Pulau terpadat penduduk yang masih menyimpan hutan hujan, gunung api, dan satwa langka endemik.",
+    tagline: "Pulau dengan penduduk terpadat yang masih menyimpan hutan hujan, gunung api, dan satwa langka endemik.",
     gambar: "img/jawa.jpg",
     gradien: "linear-gradient(135deg,#b45309,#78350f)",
     warna: "#d97706",
@@ -166,7 +166,7 @@ const SERI = {
   sulawesi: {
     nama: "Sulawesi",
     seri: "Seri 5",
-    tagline: "Pulau berbentuk huruf K di zona Wallace dengan banyak satwa endemik yang tidak ada di tempat lain.",
+    tagline: "Pulau berbentuk huruf K di zona peralihan (kawasan Wallacea) dengan banyak satwa endemik yang tidak ada di tempat lain.",
     gambar: "img/sulawesi.jpg",
     gradien: "linear-gradient(135deg,#0e7490,#164e63)",
     warna: "#0891b2",
@@ -254,6 +254,6 @@ const SERI = {
       di dalam data jenis itu, misalnya setelah  status:"..." . Akan tampil sebagai daftar di bawahnya.
    3) Mau tulisan kecil langsung di atas foto? Tambahkan  kredit:"Foto: ..."  di data jenis itu. */
 const KREDIT = {
-  foto: "[isi sumber foto, misalnya: Wikimedia Commons (lisensi Creative Commons), iNaturalist, atau dokumentasi pribadi]",
-  ilustrasi: "[isi nama pembuat atau sumber ilustrasi sampul, header, dan latar]"
+  foto: "Dihimpun dari Pinterest (pinterest.com) dan hasil pencarian Google Images. Hak cipta setiap foto tetap milik pemilik aslinya. Digunakan hanya untuk keperluan pendidikan, tidak untuk tujuan komersial.",
+  ilustrasi: "Dihimpun dari Pinterest (pinterest.com) dan hasil pencarian Google Images. Hak cipta setiap ilustrasi tetap milik pembuat aslinya. Digunakan hanya untuk keperluan pendidikan, tidak untuk tujuan komersial."
 };
